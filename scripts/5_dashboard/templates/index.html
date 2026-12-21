@@ -5,12 +5,12 @@
 <title>IoTGuard — Autonomous Cyber Defense Command Center</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="description" content="IoTGuard Real-time ML-Driven IoT Intrusion Detection System — Security Operations Dashboard"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='mediumaquamarine' d='M16 1L30 7V18L16 31L2 18V7Z'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='cornflowerblue' d='M16 1L30 7V18L16 31L2 18V7Z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
-<link rel="stylesheet" href="/static/dashboard.css?v=6.0.0">
+<link rel="stylesheet" href="/static/dashboard.css?v=8.0.0">
 </head>
 <body>
 
@@ -268,66 +268,51 @@
 <!-- ============ SIDEBAR (Vaulto Aesthetic) ============ -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
-    <div class="brand-mark">
-      <svg viewBox="0 0 28 33" fill="none" class="brand-svg">
-        <defs>
-          <linearGradient id="sg" x1="2" y1="2" x2="26" y2="26">
-            <stop stop-color="#60ebc2"/>
-            <stop offset="1" stop-color="#42c4c7"/>
-          </linearGradient>
-        </defs>
-        <path d="M14 2L3 7.5v8c0 7.2 4.7 13.9 11 15.5 6.3-1.6 11-8.3 11-15.5v-8L14 2z" fill="rgba(96, 235, 194, 0.12)" stroke="url(#sg)" stroke-width="2"/>
-        <path d="M14 8v7M10.5 11.5h7" stroke="url(#sg)" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="brand-info">
-      <div class="brand-text">IoTGuard</div>
-      <div class="brand-sub">Autonomous Defense</div>
-    </div>
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#8e99ff" d="M2 9 18 1l16 8v9L18 10 2 18z"/><path fill="#5367fa" d="m2 21 7-3.5 9 5 9-5 7 3.5-16 14z"/><path fill="#dae2ff" d="m12 16 6-3 6 3-6 3z"/></svg>
+    <strong>IoTGuard</strong>
   </div>
-
   <nav class="sidebar-nav">
     <div class="nav-section">MONITORING</div>
-    <a class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
+    <a role="button" tabindex="0" aria-label="Overview" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item active" data-page="dashboard" onclick="switchPage('dashboard')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Dashboard</span>
+      <span>Overview</span>
       <span class="nav-badge" id="nav_attack_count" style="display:none">0</span>
     </a>
-    <a class="nav-item" data-page="network" onclick="switchPage('network')">
+    <a role="button" tabindex="0" aria-label="Network Map" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="network" onclick="switchPage('network')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
       <span>Network Map</span>
     </a>
-    <a class="nav-item" data-page="analytics" onclick="switchPage('analytics')">
+    <a role="button" tabindex="0" aria-label="Analytics" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="analytics" onclick="switchPage('analytics')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span>Analytics</span>
     </a>
 
-    <div class="nav-section">ENTERPRISE SOC</div>
-    <a class="nav-item" data-page="fleet" onclick="switchPage('fleet')">
+    <div class="nav-section">OPERATIONS</div>
+    <a role="button" tabindex="0" aria-label="Fleet &amp; Edge Sensors" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="fleet" onclick="switchPage('fleet')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
       <span>Fleet &amp; Edge Sensors</span>
     </a>
-    <a class="nav-item" data-page="governance" onclick="switchPage('governance')">
+    <a role="button" tabindex="0" aria-label="Governance &amp; Audit" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="governance" onclick="switchPage('governance')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
       <span>Governance &amp; Audit</span>
     </a>
-    <a class="nav-item" data-page="siem" onclick="switchPage('siem')">
+    <a role="button" tabindex="0" aria-label="SIEM &amp; Threat Intel" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="siem" onclick="switchPage('siem')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span>SIEM &amp; Threat Intel</span>
     </a>
 
     <div class="nav-section">CONTROL</div>
-    <a class="nav-item" data-page="controls" onclick="switchPage('controls')">
+    <a role="button" tabindex="0" aria-label="Settings" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="controls" onclick="switchPage('controls')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>Settings</span>
     </a>
-    <a class="nav-item" data-page="events" onclick="switchPage('events')">
+    <a role="button" tabindex="0" aria-label="Event Log" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="events" onclick="switchPage('events')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
       <span>Event Log</span>
     </a>
 
-    <div class="nav-section">SIMULATE</div>
-    <a class="nav-item" data-page="simulate" onclick="switchPage('simulate')">
+    <div class="nav-section">TESTING</div>
+    <a role="button" tabindex="0" aria-label="Attack Lab" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" class="nav-item" data-page="simulate" onclick="switchPage('simulate')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       <span>Attack Lab</span>
     </a>
@@ -346,15 +331,15 @@
   <div class="topbar">
     <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
     <div class="topbar-breadcrumb">
-      <span class="bc-prefix">Console</span>
+      <span class="bc-prefix">IoTGuard</span>
       <span class="bc-sep">/</span>
-      <span class="topbar-title" id="page_title">Dashboard</span>
+      <span class="topbar-title" id="page_title">Overview</span>
     </div>
 
     <!-- COMMAND PALETTE TRIGGER (Ctrl+K) -->
-    <button class="cmd-palette-btn" onclick="openCommandPalette()" title="Open Command Palette (Ctrl+K / Cmd+K)">
+    <button class="cmd-palette-btn" aria-label="Search commands" onclick="openCommandPalette()" title="Open Command Palette (Ctrl+K / Cmd+K)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <span>Search or command...</span>
+      <span>Search commands</span>
       <kbd class="kbd-pill">Ctrl+K</kbd>
     </button>
 
@@ -362,7 +347,7 @@
     
     <!-- DEMO CONTROLS -->
     <div class="demo-controls">
-      <span id="demo_status_badge" class="tag t-ok">Streaming</span>
+      <span id="demo_status_badge" class="tag">Connecting</span>
       <button class="btn btn-sm btn-success" id="btn_demo_start" onclick="startDemo()" style="display:none">
         Start Demo
       </button>
@@ -385,194 +370,42 @@
     <div class="page active" id="page_dashboard">
 
       <header class="overview-heading">
-        <h1>Security overview</h1>
-          <div class="vaulto-hero-actions">
-            <button class="btn btn-accent btn-hero-primary btn-report-export" onclick="exportExecutiveReport('html')" id="btn_export_soc_html" title="Open Interactive Print-Ready Executive Report">
-              Export report &#8599;
-            </button>
-            <div class="vaulto-hero-secondary-btns">
-              <button class="btn btn-sm btn-subtle btn-report-export" onclick="exportExecutiveReport('json')" id="btn_export_soc_json" title="Download Machine-Readable JSON Report">
-                JSON
-              </button>
-              <button class="btn btn-sm btn-subtle btn-report-export" onclick="exportExecutiveReport('markdown')" id="btn_export_soc_md" title="Download Markdown Report">
-                Markdown
-              </button>
-            </div>
-          </div>
+        <div><h1>Security overview</h1><p>Activity across your network · Last 60 minutes</p></div>
+        <details class="reports"><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export report <span>⌄</span></summary>
+        <div><button id="btn_export_soc_html" onclick="this.closest('details').open=false;exportExecutiveReport('html')">Print-ready HTML</button><button id="btn_export_soc_json" onclick="this.closest('details').open=false;exportExecutiveReport('json')">JSON</button><button id="btn_export_soc_md" onclick="this.closest('details').open=false;exportExecutiveReport('markdown')">Markdown</button></div></details>
       </header>
-      <!-- Vaulto Hero Banner: Total Protection Index & Executive Governance Strip -->
-      <div class="vaulto-hero-panel fade-in soc-governance-panel">
-        <div class="vaulto-hero-main">
-          <div class="vaulto-hero-left">
-            <div class="vaulto-hero-label">Security posture</div>
-            <div class="vaulto-hero-balance-row">
-              <div class="vaulto-hero-number" id="soc_immunity_val">100.0%</div>
-              <span id="soc_immunity_badge" class="tag t-ok hero-tag">OPTIMAL</span>
-            </div>
-            
-            <div class="vaulto-hero-notes">
-              <span id="soc_immunity_sub">Edge Nodes + Drift + Audit</span>
-              <span class="submetric-sep">&middot;</span>
-              <span id="soc_blocks_sub">Active blocks: 0</span>
-            </div>
-          </div>
-          <svg class="terrain" aria-hidden="true" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
-        </div>
-            <div class="vaulto-hero-submetrics">
-              <div class="submetric-item">
-                <span class="submetric-label">Detection (MTTD)</span>
-                <span id="soc_mttd_val" class="submetric-val">14.2 ms</span>
-                <span id="soc_mttd_badge" class="tag-micro t-ok">SLA MET</span>
-              </div>
-              <div class="submetric-sep">&middot;</div>
-              <div class="submetric-item">
-                <span class="submetric-label">Response (MTTR)</span>
-                <span id="soc_mttr_val" class="submetric-val">3.8 ms</span>
-                <span id="soc_mttr_badge" class="tag-micro t-ok">SLA MET</span>
-              </div>
-              <div class="submetric-sep">&middot;</div>
-              <div class="submetric-item">
-                <span class="submetric-label">Audit integrity</span>
-                <span id="soc_audit_val" class="submetric-val">SHA-256 Chain</span>
-                <span id="soc_audit_chain_badge" class="tag-micro t-ok">VERIFIED</span>
-              </div>
-              <div class="submetric-sep">&middot;</div>
-              <div class="submetric-item">
-                <span class="submetric-label">XDP drops</span>
-                <span id="soc_xdp_val" class="submetric-val">0 pkts</span>
-                <span id="soc_xdp_status_badge" class="tag-micro t-info">NIC DRIVER</span>
-              </div>
-            </div>
-
-      </div>
-
-      <!-- Vaulto Currency Cards: Stats Overview (Last 60 Minutes) -->
-      <div class="section-title">Telemetry <small>Last 60 minutes</small></div>
-      <div class="stats vaulto-stats-row">
-        <div class="stat vaulto-card">
-          <div class="vaulto-card-head">
-            <div class="vaulto-asset-info">
-              <span class="vaulto-asset-icon icon-cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></span>
-              <div>
-                <div class="vaulto-asset-code">EVENTS</div>
-                <div class="label">Total Scored</div>
-              </div>
-            </div>
-            <span class="vaulto-card-badge tag-micro t-info">FLOW</span>
-          </div>
-          <div class="val" id="mt_total">0</div>
-          <div class="sub">Continuous sliding windows</div>
-          <div class="spark" id="spark_total"></div>
-        </div>
-
-        <div class="stat vaulto-card">
-          <div class="vaulto-card-head">
-            <div class="vaulto-asset-info">
-              <span class="vaulto-asset-icon icon-red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 20h20ZM12 9v5m0 2v2"/></svg></span>
-              <div>
-                <div class="vaulto-asset-code">ATTACKS</div>
-                <div class="label">Threats Detected</div>
-              </div>
-            </div>
-            <span class="vaulto-card-badge tag-micro t-bad">ALERT</span>
-          </div>
-          <div class="val" id="mt_attacks" style="color:var(--red)">0</div>
-          <div class="sub">Above decision threshold</div>
-          <div class="spark" id="spark_attacks"></div>
-        </div>
-
-        <div class="stat vaulto-card">
-          <div class="vaulto-card-head">
-            <div class="vaulto-asset-info">
-              <span class="vaulto-asset-icon icon-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M12 2a10 10 0 1 0 .01 0"/></svg></span>
-              <div>
-                <div class="vaulto-asset-code">BLOCKS</div>
-                <div class="label">IPs Quarantined</div>
-              </div>
-            </div>
-            <span class="vaulto-card-badge tag-micro t-warn">ACTIVE</span>
-          </div>
-          <div class="val" id="mt_blocks" style="color:var(--amber)">0</div>
-          <div class="sub">Active firewall &amp; eBPF drops</div>
-          <div class="spark" id="spark_blocks"></div>
-        </div>
-
-        <div class="stat vaulto-card">
-          <div class="vaulto-card-head">
-            <div class="vaulto-asset-info">
-              <span class="vaulto-asset-icon icon-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19L19 5M7 4a3 3 0 1 0 .01 0M17 14a3 3 0 1 0 .01 0"/></svg></span>
-              <div>
-                <div class="vaulto-asset-code">PRECISION</div>
-                <div class="label">Detection Rate</div>
-              </div>
-            </div>
-            <span class="vaulto-card-badge tag-micro t-ok">BENCHMARK</span>
-          </div>
-          <div class="val" id="mt_rate" style="color:var(--green)">-</div>
-          <div class="sub">Attack vs Benign ratio</div>
-        </div>
-
-        <div class="stat vaulto-card vaulto-card-dashed" onclick="openCommandPalette()" title="Connect new eBPF sensor, ML model or firewall rule (Ctrl+K)">
-          <div class="dashed-add-circle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          </div>
-          <div class="dashed-add-label">Quick actions</div>
-          <div class="dashed-add-sub">Open command palette</div>
-        </div>
-      </div>
-
-      <!-- Main Charts Row (Vaulto Line Chart + Threat Assessment Gauge) -->
-      <div class="section-title">Threat assessment</div>
-      <div class="charts-row">
-        <div class="panel fade-in vaulto-panel-chart">
-          <div class="panel-header">
-            <div class="panel-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              <span>Anomaly Score Timeline</span>
-            </div>
-            <div class="panel-subtitle">
-              <span style="color:var(--accent)">━</span> Anomaly Score &nbsp;&nbsp;
-              <span style="color:rgba(255,255,255,0.85)">┅</span> Decision Threshold &nbsp;&nbsp;· Last 100 Scored Windows
-            </div>
-          </div>
-          <div class="chart-wrap"><canvas id="scoreChart"></canvas></div>
-        </div>
-
-        <div class="panel fade-in vaulto-panel-gauge">
-          <div class="panel-header">
-            <div class="panel-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              <span>Threat Level Gauge</span>
-            </div>
-          </div>
-          <div class="gauge-wrap">
-            <svg class="gauge-svg" viewBox="0 0 200 120" id="threat_gauge">
-              <defs>
-                <linearGradient id="gg_low" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
-                <linearGradient id="gg_med" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
-                <linearGradient id="gg_high" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
-              </defs>
-              <!-- Background arc -->
-              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round"/>
-              <!-- Active arc -->
-              <path id="gauge_arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gg_low)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251" style="transition: stroke-dasharray 1s ease, stroke 0.5s"/>
-              <!-- Needle -->
-              <line id="gauge_needle" x1="100" y1="100" x2="100" y2="30" stroke="var(--text)" stroke-width="2" stroke-linecap="round" style="transition: transform 1s ease; transform-origin: 100px 100px"/>
-              <circle cx="100" cy="100" r="6" fill="var(--surface)" stroke="var(--text2)" stroke-width="2"/>
-            </svg>
-            <div class="gauge-label" id="gauge_text" style="color:var(--green)">LOW</div>
-            <div class="gauge-sub" id="gauge_sub">Current threat assessment</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MITRE ATT&CK Matrix Card -->
-      <div class="panel fade-in mitre-matrix-panel" style="margin-top:20px;border-left:4px solid var(--amber)">
+      <section class="readings" aria-label="Hourly metrics"><article class="reading total"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Events scored</div><strong id="mt_total">—</strong><div class="trend" id="spark_total" aria-hidden="true"></div></article>
+<article class="reading attacks"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 20h20ZM12 9v5m0 2v2"/></svg>Threats detected</div><strong id="mt_attacks">—</strong><div class="trend" id="spark_attacks" aria-hidden="true"></div></article>
+<article class="reading blocks"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M12 2a10 10 0 1 0 .01 0"/></svg>Blocks</div><strong id="mt_blocks">—</strong><div class="trend" id="spark_blocks" aria-hidden="true"></div></article>
+<article class="reading rate"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19L19 5M7 4a3 3 0 1 0 .01 0M17 14a3 3 0 1 0 .01 0"/></svg>Attack share</div><strong id="mt_rate">—</strong><div class="trend" id="spark_rate" aria-hidden="true"></div></article>
+</section>
+<div class="workbench"><div class="view-toggle" role="group" aria-label="Choose view"><button aria-pressed="true" aria-controls="overview_0" onclick="selectView(this)">Live monitor</button><button aria-pressed="false" aria-controls="overview_1" onclick="selectView(this)">Threat analysis</button><button aria-pressed="false" aria-controls="overview_2" onclick="selectView(this)">Model health</button></div>
+<section class="view-body" id="overview_0">      <div class="monitor-grid">
+        <section class="panel timeline">
+          <header><h2>Anomaly score</h2><select id="sampleCount" aria-label="Scored windows" onchange="syncTimeline()"><option value="25">25 windows</option><option value="50">50 windows</option><option selected value="100">100 windows</option></select></header>
+          <div class="series"><span>Score</span><span>Decision threshold</span></div>
+          <div class="chart-wrap"><canvas id="scoreChart" aria-label="Anomaly scores and decision thresholds"></canvas><p id="emptyChart">Waiting for scored events</p></div>
+          <footer><span>Latest score <b id="latestScore">—</b></span><span>Peak <b id="peakScore">—</b></span><button onclick="switchPage('events')">Event log ↗</button></footer>
+        </section>
+<section class="panel inbox"><header><h2>Recent events</h2><button onclick="switchPage('events')">Open log &#8599;</button></header><div id="incidentFeed">Waiting for events</div></section>      </div>
+      <div class="monitor-grid health"><section class="panel"><h2>Response &amp; integrity</h2><div class="health-list"><div><span>Mean detection time</span><b id="soc_mttd_val">—</b><small id="soc_mttd_badge"></small></div>
+<div><span>Mean response time</span><b id="soc_mttr_val">—</b><small id="soc_mttr_badge"></small></div>
+<div><span>Audit chain</span><b id="soc_audit_val">—</b><small id="soc_audit_chain_badge"></small></div>
+<div><span>XDP drops</span><b id="soc_xdp_val">—</b><small id="soc_xdp_status_badge">NIC driver</small></div>
+</div></section>        <section class="panel posture">
+          <h2>Fleet immunity</h2>
+          <div class="orb"><canvas width="600" height="420" id="mesh" aria-hidden="true"></canvas>
+          <strong id="soc_immunity_val">—</strong><span id="soc_immunity_badge">Waiting for data</span></div>
+          <div id="soc_immunity_sub">Edge nodes · Drift · Audit</div>
+          <footer><span id="soc_blocks_sub">Active blocks: —</span><button onclick="switchPage('fleet')">View fleet ↗</button></footer>
+        </section>
+</div></section>
+<section class="view-body" id="overview_1" hidden>      <div class="panel fade-in mitre-matrix-panel" style="margin-top:20px;border-left:4px solid var(--amber)">
         <div class="panel-header">
           <div>
             <div class="panel-title">
               <span style="color:var(--amber)">🎯</span>
-              <span>MITRE ATT&amp;CK® Live Threat Matrix &amp; Kill-Chain Progression</span>
+              <span>MITRE ATT&amp;CK tactics</span>
             </div>
             <div class="panel-subtitle">Enterprise &amp; ICS/IoT Threat Framework Taxonomy Mapping · Live Active Threat Counts</div>
           </div>
@@ -661,7 +494,7 @@
           <div class="panel-header">
             <div class="panel-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>Top Attackers (Adversary Telemetry)</span>
+              <span>Top sources</span>
             </div>
           </div>
           <div id="top_attackers">
@@ -688,7 +521,33 @@
       </div>
 
       <!-- System Status Strip -->
-      <div class="section-title">System Status &amp; Model Metadata</div>
+</section>
+<section class="view-body" id="overview_2" hidden><div class="split-work"><section><div class="panel fade-in threat-gauge">          <div class="panel-header">
+            <div class="panel-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Threat level</span>
+            </div>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 200 120" id="threat_gauge">
+              <defs>
+                <linearGradient id="gg_low" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#34d399"/></linearGradient>
+                <linearGradient id="gg_med" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+                <linearGradient id="gg_high" x1="0%" y1="0%" x2="100%"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#f87171"/></linearGradient>
+              </defs>
+              <!-- Background arc -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12" stroke-linecap="round"/>
+              <!-- Active arc -->
+              <path id="gauge_arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gg_low)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 251" style="transition: stroke-dasharray 1s ease, stroke 0.5s"/>
+              <!-- Needle -->
+              <line id="gauge_needle" x1="100" y1="100" x2="100" y2="30" stroke="var(--text)" stroke-width="2" stroke-linecap="round" style="transition: transform 1s ease; transform-origin: 100px 100px"/>
+              <circle cx="100" cy="100" r="6" fill="var(--surface)" stroke="var(--text2)" stroke-width="2"/>
+            </svg>
+            <div class="gauge-label" id="gauge_text" style="color:var(--green)">—</div>
+            <div class="gauge-sub" id="gauge_sub">Waiting for events</div>
+          </div>
+        </div>
+</section><section>      <div class="section-title">System Status &amp; Model Metadata</div>
       <div class="panel fade-in">
         <div class="model-info" id="model_info">
           <div class="mi"><div class="mi-label">Model</div><div class="mi-val" id="mi_type">LightGBM</div></div>
@@ -699,6 +558,7 @@
           <div class="mi"><div class="mi-label">Ensemble</div><div class="mi-val" id="mi_ens">-</div></div>
         </div>
       </div>
+</section></div>
 
       <!-- Fleet Federated Learning & Drift Status Card -->
       <div class="panel fade-in" style="margin-top:20px;border-left:4px solid var(--accent)">
@@ -717,33 +577,35 @@
         <div class="federated-metrics-grid">
           <div class="metric-card">
             <div class="fed-label">Global FedAvg Round</div>
-            <div id="fed_round_num" class="fed-val accent-accent">Round 0</div>
-            <div id="fed_model_hash" class="fed-sub monospace">hash: -</div>
+            <div id="fed_round_num" class="fed-val accent-accent">&mdash;</div>
+            <div id="fed_model_hash" class="fed-sub monospace">&mdash;</div>
           </div>
           <div class="metric-card">
             <div class="fed-label">Online Edge Gateways</div>
-            <div id="fed_node_count" class="fed-val accent-green">4 Active Nodes</div>
+            <div id="fed_node_count" class="fed-val accent-green">&mdash;</div>
             <div class="fed-sub">Diff Privacy (DP): Enabled</div>
           </div>
           <div class="metric-card">
             <div class="fed-label">Fleet Feature Drift (PSI)</div>
-            <div id="fed_drift_badge" class="fed-val accent-green">🟢 Fleet Stable</div>
-            <div id="fed_drift_psi" class="fed-sub">Mean PSI: 0.000</div>
+            <div id="fed_drift_badge" class="fed-val accent-green">&mdash;</div>
+            <div id="fed_drift_psi" class="fed-sub">&mdash;</div>
           </div>
           <div class="metric-card">
             <div class="fed-label">Continual Adaptation</div>
-            <div id="fed_recommendation" class="fed-val">FLEET_STABLE</div>
-            <div id="fed_last_sync" class="fed-sub">Auto-continual learning</div>
+            <div id="fed_recommendation" class="fed-val">&mdash;</div>
+            <div id="fed_last_sync" class="fed-sub">&mdash;</div>
           </div>
         </div>
       </div>
+</section>
+</div>
     </div>
 
     <!-- ==================== PAGE: NETWORK MAP ==================== -->
     <div class="page" id="page_network" style="display:none">
       <div class="page-header-row">
         <div>
-          <div class="section-title" style="margin-bottom:0">Live Network Topology &amp; Device Telemetry</div>
+          <div class="section-title" style="margin-bottom:0">Network map</div>
           <div class="page-subtitle">Real-time VLAN microsegmentation, live host states, and hardware eBPF drops</div>
         </div>
         <div class="page-header-actions">
@@ -760,26 +622,26 @@
       </div>
 
       <!-- Topology Summary Metrics Strip -->
-      <div class="topo-summary-strip">
+<div class="map-layout">      <div class="topo-summary-strip">
         <div class="metric-card">
           <div class="card-label">Total Devices</div>
-          <div id="topo_count_total" class="card-val">12</div>
+          <div id="topo_count_total" class="card-val">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="card-label">IoT Nodes</div>
-          <div id="topo_count_iot" class="card-val accent-green">6</div>
+          <div id="topo_count_iot" class="card-val accent-green">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="card-label">IT Nodes</div>
-          <div id="topo_count_it" class="card-val accent-cyan">4</div>
+          <div id="topo_count_it" class="card-val accent-cyan">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="card-label">Grace (Warning)</div>
-          <div id="topo_count_grace" class="card-val accent-amber">0</div>
+          <div id="topo_count_grace" class="card-val accent-amber">&mdash;</div>
         </div>
         <div class="metric-card">
           <div class="card-label">Quarantined (Blocked)</div>
-          <div id="topo_count_blocked" class="card-val accent-red">0</div>
+          <div id="topo_count_blocked" class="card-val accent-red">&mdash;</div>
         </div>
       </div>
 
@@ -787,7 +649,7 @@
         <div class="panel-header">
           <div class="panel-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="5" y2="16"/><line x1="12" y1="8" x2="19" y2="16"/></svg>
-            <span>Interactive Device Topology Graph &amp; Subnet Zoning</span>
+            <span>Device topology</span>
           </div>
           <div class="panel-header-tags">
             <span class="tag t-ok">Zoom / Pan / Drag Active</span>
@@ -860,12 +722,11 @@
           </div>
         </div>
       </div>
-    </div>
+</div>    </div>
 
     <!-- ==================== PAGE: ANALYTICS ==================== -->
     <div class="page" id="page_analytics" style="display:none">
-      <div class="section-title">Deep Behavioral Feature Analytics</div>
-      <div class="grid-2">
+<h1>Behavior analytics</h1>      <div class="analysis-layout">
         <div class="panel fade-in">
           <div class="panel-header">
             <div class="panel-title">
@@ -895,7 +756,7 @@
     <div class="page" id="page_fleet" style="display:none">
       <div class="page-header-row">
         <div>
-          <div class="section-title" style="margin-bottom:2px">Distributed Fleet Control Plane &amp; Edge Gateways</div>
+          <div class="section-title" style="margin-bottom:2px">Edge fleet</div>
           <div class="page-subtitle">Autonomous Edge Gateways • Real-time Hardware XDP Drops • Herd-Immunity Propagation</div>
         </div>
         <div class="page-header-actions">
@@ -909,35 +770,35 @@
       </div>
 
       <!-- Fleet Metrics Ribbon -->
-      <div class="fleet-metrics-ribbon">
+<div class="workbench"><div class="view-toggle" role="group" aria-label="Choose view"><button aria-pressed="true" aria-controls="gateways_0" onclick="selectView(this)">Gateways</button><button aria-pressed="false" aria-controls="gateways_1" onclick="selectView(this)">Quarantine</button></div>
+<section class="view-body" id="gateways_0">      <div class="fleet-metrics-ribbon">
         <div class="metric-card">
           <div class="card-label">Total Edge Gateways</div>
-          <div id="fleet_stat_total_nodes" class="card-val">4</div>
-          <div class="card-sub accent-green">● All Gateways Operational</div>
+          <div id="fleet_stat_total_nodes" class="card-val">&mdash;</div>
+
         </div>
         <div class="metric-card">
           <div class="card-label">Central Model Hash</div>
-          <div id="fleet_stat_model_hash" class="card-val monospace accent-cyan" style="font-size:14px;margin-top:6px">f677643fc0090f24</div>
-          <div class="card-sub">LightGBM v4.2 Production</div>
+          <div id="fleet_stat_model_hash" class="card-val monospace accent-cyan" style="font-size:14px;margin-top:6px">&mdash;</div>
+
         </div>
         <div class="metric-card">
           <div class="card-label">Fleet Hardware XDP Drops</div>
-          <div id="fleet_stat_xdp_drops" class="card-val accent-red">3,810</div>
+          <div id="fleet_stat_xdp_drops" class="card-val accent-red">&mdash;</div>
           <div class="card-sub">Kernel-Level Rejections</div>
         </div>
         <div class="metric-card">
           <div class="card-label">Global Herd Immunity</div>
-          <div id="fleet_stat_blocks_count" class="card-val accent-amber">0 Blocks</div>
-          <div class="card-sub accent-green">100% Propagation Rate</div>
+          <div id="fleet_stat_blocks_count" class="card-val accent-amber">&mdash;</div>
+
         </div>
       </div>
 
       <!-- Live Edge Gateway Health Cards Grid -->
       <div class="section-title" style="font-size:14px;margin-bottom:12px">Distributed Gateway Telemetry &amp; Synchronization</div>
       <div class="fleet-grid" id="fleet_nodes_container"></div>
-
-      <!-- Global Herd Immunity Broadcast & Fleet Blocks Row -->
-      <div class="grid-2" style="margin-top:24px;grid-template-columns:1fr 1.4fr">
+</section>
+<section class="view-body" id="gateways_1" hidden>      <div class="grid-2" style="margin-top:24px;grid-template-columns:1fr 1.4fr">
         <!-- Broadcast Form Panel -->
         <div class="panel fade-in">
           <div class="panel-header">
@@ -1002,13 +863,15 @@
           </div>
         </div>
       </div>
+</section>
+</div>
     </div>
 
     <!-- ==================== PAGE: GOVERNANCE, RBAC & AUDIT LEDGER ==================== -->
     <div class="page" id="page_governance" style="display:none">
       <div class="page-header-row">
         <div>
-          <div class="section-title" style="margin-bottom:2px">Cryptographic Governance, RBAC &amp; Audit Ledger</div>
+          <div class="section-title" style="margin-bottom:2px">Governance</div>
           <div class="page-subtitle">SHA-256 Merkle-Chained Ledger • Scoped API Keys • Zero-Trust Compliance</div>
         </div>
         <div class="page-header-actions">
@@ -1022,7 +885,8 @@
       </div>
 
       <!-- Blockchain Chain Verifier Status Panel -->
-      <div class="chain-verifier-panel">
+<div class="workbench"><div class="view-toggle" role="group" aria-label="Choose view"><button aria-pressed="true" aria-controls="policy_0" onclick="selectView(this)">Audit ledger</button><button aria-pressed="false" aria-controls="policy_1" onclick="selectView(this)">Access keys</button></div>
+<section class="view-body" id="policy_0">      <div class="chain-verifier-panel">
         <div class="chain-verifier-header">
           <div class="chain-verifier-title-group">
             <span class="chain-icon">🛡️</span>
@@ -1039,7 +903,33 @@
       </div>
 
       <!-- RBAC & API Key Manager Row -->
-      <div class="grid-2" style="margin-bottom:24px;grid-template-columns:1fr 1.2fr">
+      <div class="panel fade-in">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span>Immutable Audit Trail Ledger (Most Recent Blocks)</span>
+          </div>
+          <span class="tag t-info" id="audit_entries_badge">100 Entries Loaded</span>
+        </div>
+        <div class="table-scroll-container" style="max-height:360px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Block #</th>
+                <th>Timestamp</th>
+                <th>Actor</th>
+                <th>Role</th>
+                <th>Action</th>
+                <th>Previous SHA-256</th>
+                <th>Block SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="audit_trail_tbody"></tbody>
+          </table>
+        </div>
+      </div>
+</section>
+<section class="view-body" id="policy_1" hidden>      <div class="grid-2" style="margin-bottom:24px;grid-template-columns:1fr 1.2fr">
         <!-- Generate Scoped API Key Panel -->
         <div class="panel fade-in">
           <div class="panel-header">
@@ -1109,40 +999,15 @@
           </div>
         </div>
       </div>
-
-      <!-- Immutable Audit Ledger Trail Table -->
-      <div class="panel fade-in">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            <span>Immutable Audit Trail Ledger (Most Recent Blocks)</span>
-          </div>
-          <span class="tag t-info" id="audit_entries_badge">100 Entries Loaded</span>
-        </div>
-        <div class="table-scroll-container" style="max-height:360px">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Block #</th>
-                <th>Timestamp</th>
-                <th>Actor</th>
-                <th>Role</th>
-                <th>Action</th>
-                <th>Previous SHA-256</th>
-                <th>Block SHA-256</th>
-              </tr>
-            </thead>
-            <tbody id="audit_trail_tbody"></tbody>
-          </table>
-        </div>
-      </div>
+</section>
+</div>
     </div>
 
     <!-- ==================== PAGE: SIEM & THREAT INTEL HUB ==================== -->
     <div class="page" id="page_siem" style="display:none">
       <div class="page-header-row">
         <div>
-          <div class="section-title" style="margin-bottom:2px">SIEM &amp; Threat Intelligence Hub</div>
+          <div class="section-title" style="margin-bottom:2px">Integrations</div>
           <div class="page-subtitle">OASIS STIX 2.1 Threat Sharing • ArcSight Common Event Format (CEF) • OpenAPI 3.1 Documentation</div>
         </div>
         <div class="page-header-actions">
@@ -1156,37 +1021,8 @@
       </div>
 
       <!-- SIEM Integration Info Cards -->
-      <div class="siem-cards-row">
-        <div class="metric-card siem-card">
-          <div class="siem-card-top">
-            <span class="siem-card-label">STIX 2.1 Sharing</span>
-            <button class="btn btn-sm btn-subtle" onclick="downloadStixJson()">📥 Download</button>
-          </div>
-          <div class="siem-card-val accent-cyan">OASIS Open Standard</div>
-          <div class="siem-card-sub">Connected to MISP, OpenCTI &amp; TAXII</div>
-        </div>
-        <div class="metric-card siem-card">
-          <div class="siem-card-top">
-            <span class="siem-card-label">ArcSight CEF Stream</span>
-            <button class="btn btn-sm btn-subtle" onclick="downloadCefFile()">💾 Export .cef</button>
-          </div>
-          <div class="siem-card-val accent-green">High-Speed Syslog</div>
-          <div class="siem-card-sub">Splunk, QRadar, Microsoft Sentinel</div>
-        </div>
-        <div class="metric-card siem-card">
-          <div class="siem-card-top">
-            <span class="siem-card-label">RESTful OpenAPI 3.1</span>
-            <a href="/api/openapi.json" target="_blank" class="accent-amber" style="font-size:11px;text-decoration:none">JSON Spec ↗</a>
-          </div>
-          <div class="siem-card-val accent-amber">Interactive Swagger</div>
-          <div class="siem-card-sub">25+ Authenticated Production APIs</div>
-        </div>
-      </div>
-
-      <!-- Dual Preview: STIX 2.1 Inspector & Live ArcSight CEF Terminal -->
-      <div class="grid-2" style="margin-bottom:24px">
-        <!-- STIX 2.1 Bundle Inspector Panel -->
-        <div class="panel fade-in">
+<div class="workbench"><div class="view-toggle" role="group" aria-label="Choose view"><button aria-pressed="true" aria-controls="exports_0" onclick="selectView(this)">STIX bundles</button><button aria-pressed="false" aria-controls="exports_1" onclick="selectView(this)">CEF stream</button><button aria-pressed="false" aria-controls="exports_2" onclick="selectView(this)">API explorer</button></div>
+<section class="view-body" id="exports_0">        <div class="panel fade-in">
           <div class="panel-header">
             <div class="panel-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
@@ -1204,9 +1040,8 @@
             <pre class="siem-terminal-body" id="siem_stix_viewer">Loading STIX bundle...</pre>
           </div>
         </div>
-
-        <!-- ArcSight CEF Syslog Stream Preview Panel -->
-        <div class="panel fade-in">
+</section>
+<section class="view-body" id="exports_1" hidden>        <div class="panel fade-in">
           <div class="panel-header">
             <div class="panel-title">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
@@ -1224,10 +1059,8 @@
             <pre class="siem-terminal-body accent-green monospace" id="siem_cef_viewer">Loading ArcSight CEF stream...</pre>
           </div>
         </div>
-      </div>
-
-      <!-- Embedded OpenAPI Swagger UI Launcher / Drawer -->
-      <div class="panel fade-in">
+</section>
+<section class="view-body" id="exports_2" hidden>      <div class="panel fade-in">
         <div class="panel-header">
           <div class="panel-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1241,17 +1074,19 @@
           <iframe src="/api/docs" class="swagger-iframe"></iframe>
         </div>
       </div>
+</section>
+</div>
     </div>
 
     <!-- ==================== PAGE: CONTROLS ==================== -->
     <div class="page" id="page_controls" style="display:none">
-      <div class="section-title">Decision Engine Thresholds &amp; Parameters</div>
+<h1>Settings</h1><div class="split-work"><section>      <div class="section-title">Decision Engine Thresholds &amp; Parameters</div>
       <div class="panel fade-in">
         <div class="controls-bar">
-          <div class="ctrl-group"><label>Threshold</label><input id="ctl_threshold" type="number" step="0.01" min="0" max="1" class="form-input ctrl-input"></div>
-          <div class="ctrl-group"><label>Grace Hits</label><input id="ctl_grace" type="number" min="1" max="20" class="form-input ctrl-input"></div>
-          <div class="ctrl-group"><label>Window</label><input id="ctl_window" type="number" min="1" max="50" class="form-input ctrl-input"></div>
-          <div class="ctrl-group"><label>Cooldown</label><input id="ctl_cool" type="number" min="0" max="3600" class="form-input ctrl-input"></div>
+          <div class="ctrl-group"><label for="ctl_threshold">Threshold</label><input id="ctl_threshold" type="number" step="0.01" min="0" max="1" class="form-input ctrl-input"></div>
+          <div class="ctrl-group"><label for="ctl_grace">Grace Hits</label><input id="ctl_grace" type="number" min="1" max="20" class="form-input ctrl-input"></div>
+          <div class="ctrl-group"><label for="ctl_window">Window</label><input id="ctl_window" type="number" min="1" max="50" class="form-input ctrl-input"></div>
+          <div class="ctrl-group"><label for="ctl_cool">Cooldown</label><input id="ctl_cool" type="number" min="0" max="3600" class="form-input ctrl-input"></div>
           <div class="ctrl-group ctrl-checkbox-group">
             <input id="ctl_adaptive" type="checkbox" class="form-checkbox">
             <label for="ctl_adaptive" class="checkbox-label">Adaptive Thresholding</label>
@@ -1261,8 +1096,7 @@
         </div>
         <div class="toast" id="save_msg"></div>
       </div>
-
-      <div class="section-title" style="margin-top:24px">Data Management &amp; Incident Log Reset</div>
+</section><section>      <div class="section-title" style="margin-top:24px">Data Management &amp; Incident Log Reset</div>
       <div class="panel fade-in">
         <div class="data-mgmt-bar">
           <button class="btn btn-subtle" id="btn_download">📥 Export CSV</button>
@@ -1270,41 +1104,32 @@
           <button class="btn btn-danger-dark" id="btn_clear_all">⚠ Reset All Telemetry</button>
         </div>
       </div>
+</section></div>
     </div>
 
     <!-- ==================== PAGE: EVENTS ==================== -->
     <div class="page" id="page_events" style="display:none">
-      <div class="section-title">Autonomous Threat Event Log</div>
-      <div class="panel fade-in">
-        <div class="panel-header">
-          <div class="panel-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            <span>Recent Incident Records</span>
-          </div>
-          <div class="filters">
+<h1>Event log</h1><div class="log-layout"><aside>          <div class="filters">
             <label>State <select id="flt_state" class="form-select select-sm"><option value="all">All</option><option value="ATTACK">Attack</option><option value="benign">Benign</option></select></label>
             <label class="filter-check-label"><input id="flt_blocked" type="checkbox" class="form-checkbox"/> Blocked only</label>
             <label>Search <input id="flt_text" type="text" placeholder="type / reason / IP..." class="form-input input-sm"/></label>
           </div>
-        </div>
-        <div class="tbl-wrap" id="tbl_wrap">
+<button class="btn" onclick="resetEventFilters()">Clear filters</button></aside><section class="panel"><header><h2>Incidents</h2><output id="resultCount"></output></header>        <div class="tbl-wrap" id="tbl_wrap">
           <table>
             <thead><tr><th>Timestamp</th><th>#</th><th>Score</th><th>State</th><th>Threat Intel</th><th>XAI Reason</th><th>Classification</th><th>Hits</th><th>Action</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
         <button class="expand-btn" id="btn_expand" onclick="toggleExpand()">▼ Show All Events</button>
-      </div>
-    </div>
+</section></div>    </div>
 
-    <!-- ==================== PAGE: SIMULATE ==================== -->
+    <!-- ==================== PAGE: TESTING ==================== -->
     <div class="page" id="page_simulate" style="display:none">
-      <div class="section-title">Live Attack Simulation Lab</div>
-      <div class="panel fade-in sim-lab-panel">
+<h1>Simulation lab</h1><div class="split-work"><section>      <div class="panel fade-in sim-lab-panel">
         <div class="panel-header">
           <div class="panel-title accent-red">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Launch In-Memory Attack Vectors</span>
+            <span>Choose a simulation</span>
           </div>
           <div class="panel-subtitle">Injects raw 13-feature vectors directly into streaming telemetry for real-time model scoring</div>
         </div>
@@ -1318,15 +1143,14 @@
         </div>
         <div id="sim_msg" class="sim-status-message"></div>
       </div>
-
-      <div class="section-title" style="margin-top:24px">Simulation Architecture</div>
-      <div class="panel fade-in">
+</section><section><h2>How simulation works</h2>      <div class="panel fade-in">
         <div class="sim-explanation">
           <p>Each button injects <strong>realistic attack-pattern feature vectors</strong> directly into <code class="code-pill">data/features.csv</code>.</p>
           <p>The <strong>decision loop</strong> continuously consumes new feature rows, evaluates multi-model ensembles + zero-day detectors, and logs alerts to <code class="code-pill">alerts.jsonl</code>.</p>
-          <p>The dashboard updates over WebSockets at sub-millisecond latency. Zero Scapy or root privileges required.</p>
+          <p>Open the event log to inspect the resulting scores and decisions.</p>
         </div>
       </div>
+</section></div>
     </div>
 
   </div><!-- /content -->
@@ -1336,16 +1160,35 @@
 
 </div><!-- /app-layout -->
 <script>
-// Decorative contour lines, independent of the telemetry series.
-const terrain = document.querySelector('.terrain');
-for (let row = 0; row < 36; row++) {
-  const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  const y = 118 + row * 1.65;
-  line.setAttribute('d', `M0 ${y} Q80 ${y-8} 135 ${y-42+row}
-    T245 ${y-32} C330 ${y+10} ${355+row*5} ${-90+row*5} 470 ${60+row*3}
-    S560 ${80+row} 620 ${46+row*2}`);
-  terrain.append(line);
+// A decorative latitude mesh. Only the central reading represents telemetry.
+function drawMesh() {
+  const ctx = document.getElementById('mesh').getContext('2d');
+  ctx.translate(300,210);
+  ctx.rotate(-0.32);
+  for (let j=-39;j<=39;j++) {
+    const lat=j*Math.PI/80;
+    for(let i=0;i<160;i++) {
+      const lon=i*Math.PI/80;
+      const r=184+11*Math.sin(lon*4+lat*5)*Math.cos(lat);
+      const x=r*Math.cos(lat)*Math.cos(lon);
+      const y=r*Math.sin(lat)*0.94+29*Math.cos(lat)*Math.sin(lon);
+      const depth=Math.sin(lon)*Math.cos(lat);
+      const opacity=Math.max(0,Math.min(1,(Math.hypot(x,y)-85)/80));
+      ctx.fillStyle='rgba(143,162,255,'+opacity*(0.52+0.42*depth)+')';
+      ctx.beginPath();ctx.arc(x,y,1.25+depth*0.65,0,Math.PI*2);ctx.fill();
+    }
+  }
 }
+drawMesh();
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.reports')) document.querySelector('.reports').open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    document.querySelector('.reports').open=false;
+    document.getElementById('sidebar').classList.remove('open');
+  }
+});
 
 // ============================================================================
 // IoTGuard Dashboard — JavaScript Engine
@@ -1356,12 +1199,45 @@ for (let row = 0; row < 36; row++) {
 let lastTs = null, chart, pieChart, radarChart;
 let chartData = {labels:[], scores:[], thresholds:[]};
 let lastBlockTs = 0, allEvents = [], fltState = 'all', fltBlockedOnly = false, fltText = '';
-let sparkHistory = {total:[], attacks:[], blocks:[]};
+let sparkHistory = {total:[], attacks:[], blocks:[], rate:[]};
 let topoAnimFrame = null, topoData = null;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 // --- PAGE NAVIGATION ---
+function selectView(button) {
+  for(const item of button.parentElement.children){
+    item.setAttribute('aria-pressed',String(item===button));
+    document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+  }
+  requestAnimationFrame(()=>{ chart?.resize(); pieChart?.resize(); });
+}
+function resetEventFilters(){
+  fltState=document.getElementById('flt_state').value='all';
+  fltBlockedOnly=document.getElementById('flt_blocked').checked=false;
+  fltText=document.getElementById('flt_text').value='';
+  renderTable();
+}
+function showRecentEvents(events){
+  const feed=document.getElementById('incidentFeed');
+  const items=events.slice(0,5).map(event=>{
+    const row=document.createElement('button');
+    const isAttack=event.state==='ATTACK';
+    row.className=isAttack?'flagged':'normal';
+    const label=document.createElement('strong');
+    label.textContent=isAttack?(event.attack_category||event.pred_class||'Attack'):'Benign traffic';
+    const time=document.createElement('time');
+    time.textContent=iso(event.ts).slice(-8);
+    const score=document.createElement('span');
+    score.textContent=Number(event.score??0).toFixed(3);
+    row.append(label,time,score);
+    row.onclick=()=>openShapModal(event.index);
+    return row;
+  });
+  feed.replaceChildren(...items);
+  if(!items.length) feed.textContent='No recent events';
+}
 function switchPage(page) {
+  window.scrollTo(0,0);
   document.getElementById('sidebar').classList.remove('open');
   document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1370,7 +1246,7 @@ function switchPage(page) {
   const nav = document.querySelector(`.nav-item[data-page="${page}"]`);
   if (nav) nav.classList.add('active');
   const titles = {
-    dashboard: 'Dashboard',
+    dashboard: 'Overview',
     network: 'Network Map',
     analytics: 'Analytics',
     fleet: 'Fleet & Edge Sensors',
@@ -1438,22 +1314,21 @@ function showToast(type, msg) {
 
 // --- ANIMATED NUMBER UPDATE ---
 function animateValue(el, newVal) {
-  const old = parseInt(el.textContent) || 0;
+  const old = parseInt(el.textContent.replaceAll(',', ''),10);
   if (old === newVal) return;
-  el.textContent = newVal;
+  el.textContent = newVal.toLocaleString('en-US');
   el.classList.remove('count-pop');
   void el.offsetWidth; // force reflow
   el.classList.add('count-pop');
 }
 
 // --- SPARKLINES ---
-function updateSpark(id, history, color) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const max = Math.max(...history, 1);
-  el.innerHTML = history.slice(-20).map(v =>
-    `<div class="bar" style="height:${Math.max(2, (v/max)*100)}%;background:${color}"></div>`
-  ).join('');
+function updateSpark(id, history) {
+  const el=document.getElementById(id);
+  if(history.length<2) return;
+  const min=Math.min(...history), range=Math.max(...history)-min;
+  const points=history.map((v,i)=>[i*96/(history.length-1),range ? 27-24*(v-min)/range : 15]);
+  el.innerHTML=`<svg viewBox="0 0 96 30" preserveAspectRatio="none"><polyline points="${points.join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
 
 // --- THREAT GAUGE ---
@@ -1521,7 +1396,9 @@ function renderTable(){
   const tbody=document.getElementById('rows');if(!tbody)return;
   let html='';const src=allEvents.slice(-200).reverse();
   for(const e of src){if(!passesFilters(e))continue;html+=rowHtml(e)}
-  tbody.innerHTML=html;
+  tbody.innerHTML=html || '<tr><td colspan="9">No matching events</td></tr>';
+  document.getElementById('resultCount').textContent=src.filter(passesFilters).length+' of '+src.length;
+  showRecentEvents(src);
 }
 function toggleExpand(){const w=document.getElementById('tbl_wrap'),b=document.getElementById('btn_expand');w.classList.toggle('expanded');b.textContent=w.classList.contains('expanded')?'▲ Collapse Events':'▼ Show All Events'}
 
@@ -1727,8 +1604,8 @@ function renderTimeMachineEvolutionChart(timeline) {
         {
           label: 'syn_ratio',
           data: synData,
-          borderColor: '#60ebc2',
-          backgroundColor: 'rgba(96,235,194,0.12)',
+          borderColor: '#8996ff',
+          backgroundColor: 'rgba(121,137,255,0.12)',
           borderWidth: 2.5,
           tension: 0.3,
           yAxisID: 'y_ratio',
@@ -2001,21 +1878,38 @@ document.getElementById('timemachine_modal')?.addEventListener('click', e => {
 });
 
 // --- CHARTS SETUP ---
+function syncTimeline() {
+  const n=Number(document.getElementById('sampleCount').value);
+  const scores=chartData.scores.slice(-n);
+  document.getElementById('latestScore').textContent=scores.length?Number(scores.at(-1)).toFixed(3):'—';
+  document.getElementById('peakScore').textContent=scores.length?Math.max(...scores).toFixed(3):'—';
+  if(!chart) return;
+  document.getElementById('emptyChart').hidden=!!scores.length;
+  chart.data.labels=chartData.labels.slice(-n);
+  chart.data.datasets[0].data=scores;
+  chart.data.datasets[1].data=chartData.thresholds.slice(-n);
+  chart.update('none');
+}
+
 function setupCharts() {
+  if(typeof Chart==='undefined'){
+    document.getElementById('emptyChart').textContent='Chart library unavailable';
+    return;
+  }
   const ctx = document.getElementById('scoreChart').getContext('2d');
   const grad = ctx.createLinearGradient(0,0,0,220);
-  grad.addColorStop(0,'rgba(96,235,194,.35)');
-  grad.addColorStop(0.7,'rgba(96,235,194,.08)');
-  grad.addColorStop(1,'rgba(96,235,194,.0)');
+  grad.addColorStop(0,'rgba(121,137,255,.35)');
+  grad.addColorStop(0.7,'rgba(121,137,255,.08)');
+  grad.addColorStop(1,'rgba(121,137,255,.0)');
   chart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[
-    {label:'Score',data:[],borderWidth:2.2,pointRadius:0,borderColor:'#60ebc2',backgroundColor:grad,fill:true,tension:.38},
-    {label:'Threshold',data:[],borderWidth:1.8,pointRadius:0,borderColor:'rgba(255,255,255,.85)',borderDash:[5,4],fill:false,tension:.38}
+    {label:'Score',data:[],borderWidth:2.2,pointRadius:ctx=>ctx.dataset.data.length===1?3:0,borderColor:'#8996ff',backgroundColor:grad,fill:true,tension:.38},
+    {label:'Threshold',data:[],borderWidth:1.8,pointRadius:0,borderColor:'#ffaf72',borderDash:[5,4],fill:false,tension:.38}
   ]},options:{animation:false,responsive:true,maintainAspectRatio:false,
     interaction:{intersect:false,mode:'index'},
-    scales:{x:{display:false},y:{min:0,max:1,grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#666672',font:{size:10}}}},
+    scales:{x:{grid:{display:false},ticks:{color:'#939eb7',maxTicksLimit:5,maxRotation:0,callback:function(i){return String(this.getLabelForValue(i)).slice(-8)}}},y:{min:0,max:1,grid:{color:'#283148'},ticks:{stepSize:.25,color:'#939eb7',font:{size:11}}}},
     plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(16,16,22,0.92)',borderColor:'rgba(255,255,255,.16)',borderWidth:1,titleColor:'#ffffff',bodyColor:'#a0a0b0',padding:12,cornerRadius:10}}
   }});
-  const colors = ['#60ebc2','#ef4444','#f59e0b','#22c55e','#ff7844','#a78bfa','#ec4899','#f97316'];
+  const colors = ['#8996ff','#ef4444','#f59e0b','#22c55e','#ff7844','#a78bfa','#ec4899','#f97316'];
   pieChart = new Chart(document.getElementById('pieChart'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:colors,borderWidth:0,hoverOffset:6}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:'72%',plugins:{legend:{position:'right',labels:{color:'#888888',padding:12,font:{size:11},usePointStyle:true,pointStyle:'circle'}},tooltip:{backgroundColor:'rgba(16,16,22,0.92)',borderColor:'rgba(255,255,255,.16)',borderWidth:1,titleColor:'#ffffff',bodyColor:'#a0a0b0',padding:10,cornerRadius:10}}}
   });
@@ -2030,7 +1924,7 @@ async function loadRadar() {
     const ctx = document.getElementById('radarChart');
     if (radarChart) radarChart.destroy();
     radarChart = new Chart(ctx, {type:'radar',data:{labels:j.features.map(f=>f.replace('_',' ')),datasets:[{
-      label:'Feature Values',data:j.values,borderColor:'#60ebc2',backgroundColor:'rgba(96,235,194,.15)',borderWidth:2,pointBackgroundColor:'#60ebc2',pointRadius:3
+      label:'Feature Values',data:j.values,borderColor:'#8996ff',backgroundColor:'rgba(121,137,255,.15)',borderWidth:2,pointBackgroundColor:'#8996ff',pointRadius:3
     }]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:1,grid:{color:'rgba(255,255,255,.06)'},pointLabels:{color:'#888888',font:{size:10}},ticks:{display:false}}},
       plugins:{legend:{display:false},tooltip:{backgroundColor:'#141418',borderColor:'rgba(255,255,255,.1)',borderWidth:1,titleColor:'#ffffff',bodyColor:'#888888',cornerRadius:8}}}
     });
@@ -2554,7 +2448,7 @@ function drawTopology() {
 
     // Continuous packet particles
     if (Math.random() < (isAttacked ? 0.25 : 0.035)) {
-      const pColor = to.state === 'BLOCKED' ? 'rgba(239,68,68,' : isAttacked ? 'rgba(245,158,11,' : 'rgba(96,235,194,';
+      const pColor = to.state === 'BLOCKED' ? 'rgba(239,68,68,' : isAttacked ? 'rgba(245,158,11,' : 'rgba(121,137,255,';
       topoParticles.push({
         fx, fy, tx, ty,
         progress: 0,
@@ -2571,7 +2465,7 @@ function drawTopology() {
     p.progress += p.speed;
     const x = p.fx + (p.tx - p.fx) * p.progress;
     const y = p.fy + (p.ty - p.fy) * p.progress;
-    const col = p.color || 'rgba(96,235,194,';
+    const col = p.color || 'rgba(121,137,255,';
     const radius = p.isAttack ? 4 : 3;
 
     ctx.beginPath();
@@ -2586,7 +2480,7 @@ function drawTopology() {
   }
 
   // 4. Draw Device Nodes
-  const typeColors = {router:'#60ebc2', firewall:'#ef4444', iot:'#22c55e', it:'#888888'};
+  const typeColors = {router:'#8996ff', firewall:'#ef4444', iot:'#22c55e', it:'#888888'};
   const typeIcons = {router:'🌐', firewall:'🛡️', iot:'📡', it:'💻'};
 
   for (const d of topoData.devices) {
@@ -2594,7 +2488,7 @@ function drawTopology() {
     const x = d.x * W, y = d.y * H;
     let baseColor = typeColors[d.type] || '#888888';
     let ringRadius = 22;
-    let ringColor = 'rgba(96,235,194,0.15)';
+    let ringColor = 'rgba(121,137,255,0.15)';
     let borderStroke = baseColor;
     let badgeIcon = typeIcons[d.type] || '•';
 
@@ -2719,13 +2613,13 @@ async function refreshCounts() {
     const badge = document.getElementById('nav_attack_count');
     if (j.attacks > 0) { badge.style.display = ''; badge.textContent = j.attacks; } else { badge.style.display = 'none'; }
     // Sparklines
-    sparkHistory.total.push(j.total); sparkHistory.attacks.push(j.attacks); sparkHistory.blocks.push(j.blocks);
-    if (sparkHistory.total.length > 20) { sparkHistory.total.shift(); sparkHistory.attacks.shift(); sparkHistory.blocks.shift(); }
-    updateSpark('spark_total', sparkHistory.total, 'rgba(59,130,246,0.5)');
-    updateSpark('spark_attacks', sparkHistory.attacks, 'rgba(239,68,68,0.5)');
-    updateSpark('spark_blocks', sparkHistory.blocks, 'rgba(245,158,11,0.5)');
+    for (const [key,history] of Object.entries(sparkHistory)) {
+      history.push(key==='rate' ? attackRatio : Number(j[key] || 0));
+      if(history.length>24) history.shift();
+      updateSpark('spark_'+key,history);
+    }
     // Pie chart
-    if (j.class_counts) {
+    if (pieChart && j.class_counts) {
       const entries = Object.entries(j.class_counts).sort((a,b) => b[1]-a[1]);
       pieChart.data.labels = entries.map(e => e[0]);
       pieChart.data.datasets[0].data = entries.map(e => e[1]);
@@ -2771,10 +2665,8 @@ async function refreshEvents() {
       chartData.scores.splice(0, chartData.scores.length - 100);
       chartData.thresholds.splice(0, chartData.thresholds.length - 100);
     }
-    chart.data.labels = chartData.labels;
-    chart.data.datasets[0].data = chartData.scores;
-    chart.data.datasets[1].data = chartData.thresholds;
-    chart.update('none');
+
+    syncTimeline();
     // Track latest block timestamp
     for (const e of list) {
       if (e.action && String(e.action).startsWith('BLOCK') && e.ts > lastBlockTs) {
@@ -3028,6 +2920,7 @@ async function loadSocKpis() {
     const auditEl = document.getElementById('soc_audit_val');
     const auditBadge = document.getElementById('soc_audit_chain_badge');
     if (auditEl && auditBadge) {
+      auditEl.textContent = 'SHA-256';
       if (data.audit_chain_status === 'VERIFIED') {
         auditBadge.textContent = 'VERIFIED';
         auditBadge.style.background = 'rgba(16,185,129,0.2)';
@@ -3707,12 +3600,12 @@ document.getElementById('btn_download').onclick = () => window.location = '/api/
 document.getElementById('btn_clear').onclick = async () => {
   if (!confirm('Clear alerts log?')) return;
   const j = await (await fetch('/api/clear',{method:'POST'})).json();
-  if (j.ok) { allEvents=[]; lastTs=0; document.getElementById('rows').innerHTML=''; chartData.labels=[]; chartData.scores=[]; chartData.thresholds=[]; chart.update(); showToast('info','Alerts cleared'); }
+  if (j.ok) { allEvents=[]; renderTable(); lastTs=0; document.getElementById('rows').innerHTML=''; chartData.labels=[]; chartData.scores=[]; chartData.thresholds=[]; syncTimeline(); showToast('info','Alerts cleared'); }
 };
 document.getElementById('btn_clear_all').onclick = async () => {
   if (!confirm('Reset all data & state?')) return;
   const j = await (await fetch('/api/clear_all',{method:'POST'})).json();
-  if (j.ok) { allEvents=[]; lastTs=0; document.getElementById('rows').innerHTML=''; chartData.labels=[]; chartData.scores=[]; chartData.thresholds=[]; chart.update(); showToast('info','Full reset complete'); }
+  if (j.ok) { allEvents=[]; renderTable(); lastTs=0; document.getElementById('rows').innerHTML=''; chartData.labels=[]; chartData.scores=[]; chartData.thresholds=[]; syncTimeline(); showToast('info','Full reset complete'); }
 };
 document.getElementById('flt_state').onchange = e => { fltState = e.target.value; renderTable(); };
 document.getElementById('flt_blocked').onchange = e => { fltBlockedOnly = !!e.target.checked; renderTable(); };
@@ -3742,7 +3635,7 @@ try {
     renderTable();
     chartData.labels.push(iso(e.ts)); chartData.scores.push(e.score??0); chartData.thresholds.push(e.effective_threshold??null);
     if (chartData.labels.length > 100) { chartData.labels.shift(); chartData.scores.shift(); chartData.thresholds.shift(); }
-    chart.update('none');
+    syncTimeline();
     if (e.action && String(e.action).startsWith('BLOCK') && e.ts > lastBlockTs) {
       lastBlockTs = e.ts;
     }
