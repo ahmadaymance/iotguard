@@ -53,4 +53,4 @@ Or imported as modules:
 
 # Version info for the scripts package
 __version__ = "2.0.0"
-__author__ = "IoTGuard Team"
+__author__ = "Ahmad Ismail"

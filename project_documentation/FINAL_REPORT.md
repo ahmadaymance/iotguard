@@ -9,7 +9,7 @@
 
 | **Prepared For** | **Prepared By** |
 | :--- | :--- |
-| **Project Evaluation Committee** | **IoTGuard Team** |
+| **Project Evaluation Committee** | **Ahmad Ismail** |
 
 ---
 

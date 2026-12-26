@@ -36,7 +36,7 @@ FROM python:3.13-slim AS runtime
 LABEL org.opencontainers.image.title="IoTGuard"
 LABEL org.opencontainers.image.description="IoT Intrusion Detection System with ML-based threat detection"
 LABEL org.opencontainers.image.version="2.0.0"
-LABEL org.opencontainers.image.authors="IoTGuard Team"
+LABEL org.opencontainers.image.authors="Ahmad Ismail"
 LABEL org.opencontainers.image.source="https://github.com/A7medico/iotguard"
 
 # Copy the pre-built virtual environment from builder stage

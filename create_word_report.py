@@ -67,7 +67,7 @@ def create_final_report_doc():
     cell_1 = tbl.cell(0, 0)
     cell_1.text = "Prepared For:\nProject Evaluation Committee"
     cell_2 = tbl.cell(0, 1)
-    cell_2.text = "Prepared By:\nIoTGuard Engineering Team"
+    cell_2.text = "Prepared By:\nAhmad Ismail"
     
     doc.add_paragraph()
     info = doc.add_paragraph()
