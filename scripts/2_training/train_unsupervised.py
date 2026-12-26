@@ -317,12 +317,9 @@ def main() -> None:
 
     # ---------- Fit & Save Tri-Modal Zero-Day Engine (IsoForest + ECOD + PCA) ----------
     try:
-        from scripts.3_inference.zero_day_engine import ZeroDayAnomalyEngine
+        from zero_day_engine import ZeroDayAnomalyEngine
     except ImportError:
-        try:
-            from zero_day_engine import ZeroDayAnomalyEngine
-        except ImportError:
-            ZeroDayAnomalyEngine = None
+        ZeroDayAnomalyEngine = None
 
     if ZeroDayAnomalyEngine is not None:
         try:
